@@ -7,16 +7,16 @@ def parse_xyz_file(path: Path) -> Molecule:
     with path.open("r", encoding="utf-8") as handle:
         lines = handle.read().splitlines()
         if len(lines) < 2:
-            raise ValueError
+            raise ValueError("Invalid xyz file")
         while lines and not lines[-1].strip():
             lines.pop()
-        atom_count = lines[0]
+        atom_count = int(lines[0])
         atom_lines = lines[2:]
         comment = lines[1]
-        if int(atom_count) < 0:
-            raise ValueError
-        if int(atom_count) != len(atom_lines):
-            raise ValueError
+        if atom_count < 0:
+            raise ValueError("Invalid number of atoms")
+        if atom_count != len(atom_lines):
+            raise ValueError("Atom count and data do not match")
         atoms = tuple()
         for line in atom_lines:
             symbol, x_str, y_str, z_str = line.split()
