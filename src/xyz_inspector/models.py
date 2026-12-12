@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 
@@ -20,3 +21,16 @@ class Molecule:
             for atom in self.atoms
             if (atom.symbol).strip().upper() == normalized_symbol
         )
+
+    def __len__(self) -> int:
+        return len(self.atoms)
+
+    def __iter__(self) -> Iterator[Atom]:
+        return iter(self.atoms)
+    
+    def __getitem__(self, index: int | slice) -> Atom | tuple[Atom, ...]:
+        return self.atoms[index]
+
+    def __repr__(self) -> str:
+        return f"Molecule: {self.atoms}, Comment: {self.comment!r}"
+    
